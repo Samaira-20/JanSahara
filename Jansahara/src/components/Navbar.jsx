@@ -1,0 +1,153 @@
+import { useState } from "react";
+
+const supportLinks = [
+  ["women", "Women Support"],
+  ["men", "Men Support"],
+  ["children", "Children Support"],
+  ["elderly", "Elderly Support"],
+  ["education", "Student Support"],
+  ["mental", "Mental Wellbeing"],
+];
+const mainLinks = [
+  ["home", "Home"],
+  ["nearby", "Nearby Help"],
+  ["contacts", "Trusted Contacts"],
+  ["incident", "Report an Incident"],
+];
+
+export default function Navbar({ page, navigate, openSOS }) {
+  const [supportOpen, setSupportOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const goToPage = (destination) => {
+    navigate(destination);
+    setSupportOpen(false);
+    setMobileOpen(false);
+  };
+
+  const supportPages = supportLinks.map(([id]) => id);
+  const isSupportActive = supportPages.includes(page);
+
+  return (
+    <header className="navbar">
+      {/* BRAND LOGO */}
+      <button
+        className="brand"
+        type="button"
+        onClick={() => goToPage("home")}
+        aria-label="JanSahara Home"
+      >
+        <img
+          src="/jansahara-logo.png"
+          alt="JanSahara Logo"
+          className="brand-logo"
+        />
+
+        <span className="brand-name">
+          Jan<span className="brand-highlight">Sahara</span>
+
+          <small className="brand-tagline">
+            SUPPORT · SAFETY · HOPE
+          </small>
+        </span>
+      </button>
+
+      {/* MOBILE MENU BUTTON */}
+      <button
+        type="button"
+        className="mobile-menu-toggle"
+        aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+        aria-expanded={mobileOpen}
+        onClick={() => setMobileOpen((previous) => !previous)}
+      >
+        {mobileOpen ? "✕" : "☰"}
+      </button>
+
+      {/* NAVIGATION */}
+      <nav
+        className={`nav-links ${mobileOpen ? "nav-links-open" : ""}`}
+        aria-label="Main navigation"
+      >
+        {mainLinks.slice(0, 1).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className={`nav-link ${page === id ? "active" : ""}`}
+            onClick={() => goToPage(id)}
+            aria-current={page === id ? "page" : undefined}
+          >
+            {label}
+          </button>
+        ))}
+
+        {/* SUPPORT DROPDOWN */}
+        <div className="nav-dropdown">
+          <button
+            type="button"
+            className={`nav-link support-dropdown-trigger ${
+              isSupportActive ? "active" : ""
+            }`}
+            onClick={() => setSupportOpen((previous) => !previous)}
+            aria-expanded={supportOpen}
+            aria-haspopup="true"
+          >
+            Support <span aria-hidden="true">▾</span>
+          </button>
+
+          {supportOpen && (
+            <div className="nav-dropdown-menu">
+              <button
+                type="button"
+                className="nav-dropdown-item"
+                onClick={() => goToPage("support")}
+              >
+                All Support
+              </button>
+
+              {supportLinks.map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`nav-dropdown-item ${
+                    page === id ? "active" : ""
+                  }`}
+                  onClick={() => goToPage(id)}
+                  aria-current={page === id ? "page" : undefined}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* OTHER NAVIGATION LINKS */}
+        {mainLinks.slice(1).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className={`nav-link ${page === id ? "active" : ""}`}
+            onClick={() => goToPage(id)}
+            aria-current={page === id ? "page" : undefined}
+          >
+            {label}
+          </button>
+        ))}
+
+        {/* SOS BUTTON */}
+        <button
+          type="button"
+          className="sos-button"
+          onClick={() => {
+            setMobileOpen(false);
+            setSupportOpen(false);
+            openSOS();
+          }}
+        >
+          <span aria-hidden="true">🆘</span>
+          SOS Emergency
+        </button>
+      </nav>
+    </header>
+  );
+}
