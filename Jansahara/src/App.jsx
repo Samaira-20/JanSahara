@@ -23,6 +23,7 @@ import TrustedContacts from "./pages/TrustedContacts";
 import EducationSupport from "./pages/EducationSupport";
 import ReportIncident from "./pages/ReportIncident";
 import CommunityFeature from "./pages/CommunityFeature";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 import "./App.css";
 
@@ -133,8 +134,11 @@ function AppLayout() {
 
 export default function App() {
   return (
+    <ErrorBoundary>
     <BrowserRouter>
       <AppLayout />
     </BrowserRouter>
+    </ErrorBoundary>
+
   );
 }
