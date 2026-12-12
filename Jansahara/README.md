@@ -17,3 +17,8 @@ You can also try [the experimental native React Compiler support in plugin-react
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+## Added community features
+
+This update adds Blood Donor Finder, Volunteer Portal, Community Help Requests, and Lost & Found pages. Entries are stored in this browser's localStorage for demonstration only; they are not shared with other users or emergency services. A backend and authenticated data service are required for real multi-user use.

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 const supportLinks = [
@@ -8,6 +9,14 @@ const supportLinks = [
   ["education", "Student Support"],
   ["mental", "Mental Wellbeing"],
 ];
+
+const communityLinks = [
+  ["donors", "Blood Donor Finder"],
+  ["volunteers", "Volunteer Portal"],
+  ["requests", "Help Requests"],
+  ["lost", "Lost & Found"],
+];
+
 const mainLinks = [
   ["home", "Home"],
   ["nearby", "Nearby Help"],
@@ -17,16 +26,21 @@ const mainLinks = [
 
 export default function Navbar({ page, navigate, openSOS }) {
   const [supportOpen, setSupportOpen] = useState(false);
+  const [communityOpen, setCommunityOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const goToPage = (destination) => {
     navigate(destination);
     setSupportOpen(false);
+    setCommunityOpen(false);
     setMobileOpen(false);
   };
 
   const supportPages = supportLinks.map(([id]) => id);
   const isSupportActive = supportPages.includes(page);
+  const isCommunityActive = communityLinks.some(
+    ([id]) => id === page
+  );
 
   return (
     <header className="navbar">
@@ -68,17 +82,25 @@ export default function Navbar({ page, navigate, openSOS }) {
         className={`nav-links ${mobileOpen ? "nav-links-open" : ""}`}
         aria-label="Main navigation"
       >
-        {mainLinks.slice(0, 1).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            className={`nav-link ${page === id ? "active" : ""}`}
-            onClick={() => goToPage(id)}
-            aria-current={page === id ? "page" : undefined}
-          >
-            {label}
-          </button>
-        ))}
+        {/* HOME */}
+        <button
+          type="button"
+          className={`nav-link ${page === "home" ? "active" : ""}`}
+          onClick={() => goToPage("home")}
+          aria-current={page === "home" ? "page" : undefined}
+        >
+          Home
+        </button>
+
+        {/* DASHBOARD */}
+        <button
+          type="button"
+          className={`nav-link ${page === "dashboard" ? "active" : ""}`}
+          onClick={() => goToPage("dashboard")}
+          aria-current={page === "dashboard" ? "page" : undefined}
+        >
+          Dashboard
+        </button>
 
         {/* SUPPORT DROPDOWN */}
         <div className="nav-dropdown">
@@ -87,7 +109,10 @@ export default function Navbar({ page, navigate, openSOS }) {
             className={`nav-link support-dropdown-trigger ${
               isSupportActive ? "active" : ""
             }`}
-            onClick={() => setSupportOpen((previous) => !previous)}
+            onClick={() => {
+              setSupportOpen((previous) => !previous);
+              setCommunityOpen(false);
+            }}
             aria-expanded={supportOpen}
             aria-haspopup="true"
           >
@@ -105,6 +130,42 @@ export default function Navbar({ page, navigate, openSOS }) {
               </button>
 
               {supportLinks.map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`nav-dropdown-item ${
+                    page === id ? "active" : ""
+                  }`}
+                  onClick={() => goToPage(id)}
+                  aria-current={page === id ? "page" : undefined}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* COMMUNITY DROPDOWN */}
+        <div className="nav-dropdown">
+          <button
+            type="button"
+            className={`nav-link support-dropdown-trigger ${
+              isCommunityActive ? "active" : ""
+            }`}
+            onClick={() => {
+              setCommunityOpen((previous) => !previous);
+              setSupportOpen(false);
+            }}
+            aria-expanded={communityOpen}
+            aria-haspopup="true"
+          >
+            Community <span aria-hidden="true">▾</span>
+          </button>
+
+          {communityOpen && (
+            <div className="nav-dropdown-menu">
+              {communityLinks.map(([id, label]) => (
                 <button
                   key={id}
                   type="button"
@@ -141,6 +202,7 @@ export default function Navbar({ page, navigate, openSOS }) {
           onClick={() => {
             setMobileOpen(false);
             setSupportOpen(false);
+            setCommunityOpen(false);
             openSOS();
           }}
         >

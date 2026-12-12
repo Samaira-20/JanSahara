@@ -1,5 +1,12 @@
-import { useEffect, useState } from "react";
 
+import { useEffect, useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useNavigate,
+} from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SOSModal from "./components/SOSModal";
@@ -15,14 +22,14 @@ import NearbyHelp from "./pages/NearbyHelp";
 import TrustedContacts from "./pages/TrustedContacts";
 import EducationSupport from "./pages/EducationSupport";
 import ReportIncident from "./pages/ReportIncident";
+import CommunityFeature from "./pages/CommunityFeature";
 
 import "./App.css";
 
-export default function App() {
-  const [page, setPage] = useState("home");
+function AppLayout() {
+  const navigate = useNavigate();
   const [showSOS, setShowSOS] = useState(false);
 
-  // Load trusted contacts saved on this device
   const [contacts, setContacts] = useState(() => {
     try {
       const savedContacts = localStorage.getItem("jansahara-contacts");
@@ -32,17 +39,6 @@ export default function App() {
     }
   });
 
-  // Navigate between pages
-  const navigate = (destination) => {
-    setPage(destination);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  // Automatically save trusted contacts
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -54,73 +50,90 @@ export default function App() {
     }
   }, [contacts]);
 
-  // Add a trusted contact
   const addContact = (contact) => {
     setContacts((previous) => [
       ...previous,
-      {
-        ...contact,
-        id: crypto.randomUUID(),
-      },
+      { ...contact, id: crypto.randomUUID() },
     ]);
   };
 
-  // Delete a trusted contact
   const deleteContact = (id) => {
     setContacts((previous) =>
       previous.filter((item) => item.id !== id)
     );
   };
 
-  // All available pages
-  const pages = {
-    home: <Home navigate={navigate} />,
-
-    support: <Support navigate={navigate} />,
-
-    women: <WomenSupport navigate={navigate} />,
-
-    men: <MenSupport navigate={navigate} />,
-
-    children: <ChildrenSupport navigate={navigate} />,
-
-    elderly: <ElderlySupport navigate={navigate} />,
-
-    mental: <MentalWellbeing navigate={navigate} />,
-
-    nearby: <NearbyHelp navigate={navigate} />,
-
-    education: <EducationSupport navigate={navigate} />,
-
-    contacts: (
-      <TrustedContacts
-        contacts={contacts}
-        addContact={addContact}
-        deleteContact={deleteContact}
-      />
-    ),
-
-    incident: <ReportIncident />,
+  const navigation = (destination) => {
+    navigate(destination === "home" ? "/" : `/${destination}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <div className="app-shell">
       <Navbar
-        page={page}
-        navigate={navigate}
+        page={window.location.pathname.replace("/", "") || "home"}
+        navigate={navigation}
         openSOS={() => setShowSOS(true)}
       />
 
-      <main key={page} className="page-container">
-        {pages[page] || pages.home}
+      <main className="page-container">
+        <Routes>
+          <Route path="/" element={<Home navigate={navigation} />} />
+          <Route path="/support" element={<Support navigate={navigation} />} />
+          <Route path="/women" element={<WomenSupport navigate={navigation} />} />
+          <Route path="/men" element={<MenSupport navigate={navigation} />} />
+          <Route path="/children" element={<ChildrenSupport navigate={navigation} />} />
+          <Route path="/elderly" element={<ElderlySupport navigate={navigation} />} />
+          <Route path="/mental" element={<MentalWellbeing navigate={navigation} />} />
+          <Route path="/nearby" element={<NearbyHelp navigate={navigation} />} />
+          <Route path="/education" element={<EducationSupport navigate={navigation} />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route
+            path="/contacts"
+            element={
+              <TrustedContacts
+                contacts={contacts}
+                addContact={addContact}
+                deleteContact={deleteContact}
+              />
+            }
+          />
+
+          <Route path="/incident" element={<ReportIncident />} />
+          <Route path="/donors" element={<CommunityFeature type="donors" />} />
+          <Route path="/volunteers" element={<CommunityFeature type="volunteers" />} />
+          <Route path="/requests" element={<CommunityFeature type="requests" />} />
+          <Route path="/lost" element={<CommunityFeature type="lost" />} />
+
+          <Route
+            path="*"
+            element={
+              <div className="page-container">
+                <h1>404 - Page Not Found</h1>
+                <p>The page you are looking for does not exist.</p>
+                <button onClick={() => navigation("home")}>
+                  Go to Home
+                </button>
+              </div>
+            }
+          />
+        </Routes>
       </main>
 
-      <Footer navigate={navigate} />
+      <Footer navigate={navigation} />
 
       <SOSModal
         show={showSOS}
         close={() => setShowSOS(false)}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppLayout />
+    </BrowserRouter>
   );
 }

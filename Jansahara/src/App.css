@@ -5083,3 +5083,193 @@
     flex-direction: column;
   }
 }
+
+/* ===== JanSahara: additional community feature pages ===== */
+.community-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 42px 24px 72px;
+}
+.community-hero {
+  padding: 42px;
+  border-radius: 26px;
+  background: linear-gradient(125deg, #f7effd 0%, #fff4f8 100%);
+  border: 1px solid #eee2f4;
+  margin-bottom: 28px;
+}
+.community-eyebrow {
+  display: inline-block;
+  color: #7850a9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.community-hero h1 {
+  margin: 10px 0 9px;
+  font-size: clamp(30px, 4vw, 44px);
+}
+.community-hero > p {
+  max-width: 680px;
+  color: #746b80;
+  line-height: 1.7;
+  margin: 0;
+}
+.community-stats { display: flex; gap: 14px; margin-top: 25px; }
+.community-stats div {
+  min-width: 118px; padding: 12px 16px; border: 1px solid #eadcf2;
+  background: rgba(255,255,255,.75); border-radius: 14px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.community-stats strong { color: #50316f; font-size: 23px; }
+.community-stats span { color: #81758e; font-size: 12px; }
+.community-layout {
+  display: grid; grid-template-columns: minmax(280px, .85fr) minmax(0, 1.15fr);
+  gap: 22px; align-items: start;
+}
+.community-panel {
+  padding: 25px; background: #fff; border: 1px solid #eee5f0;
+  border-radius: 20px; box-shadow: 0 8px 30px rgba(62, 38, 82, .045);
+}
+.community-panel-heading { margin-bottom: 20px; }
+.community-panel-heading h2 { margin: 5px 0 0; font-size: 21px; }
+.community-form { display: grid; gap: 15px; }
+.community-field { display: grid; gap: 7px; color: #4b4059; font-size: 13px; font-weight: 700; }
+.community-field input, .community-field select, .community-field textarea,
+.community-search input {
+  width: 100%; padding: 12px 13px; border: 1px solid #e6dce9;
+  border-radius: 10px; background: #fff; color: #30283f; font-size: 14px; outline: none;
+}
+.community-field input:focus, .community-field select:focus, .community-field textarea:focus,
+.community-search input:focus { border-color: #9c77c2; box-shadow: 0 0 0 3px #f0e6f8; }
+.community-field textarea { resize: vertical; }
+.community-primary {
+  border: 0; border-radius: 10px; padding: 13px 18px;
+  background: #7850a9; color: #fff; font-weight: 700; cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.community-primary:hover { background: #50316f; transform: translateY(-1px); }
+.community-local-note { color: #897f91; font-size: 11px; line-height: 1.6; margin: 16px 0 0; }
+.community-notice { margin: 0; color: #28754c; font-size: 13px; }
+.community-search { display: block; margin-bottom: 16px; }
+.community-entry-list { display: grid; gap: 12px; }
+.community-entry { padding: 17px; border: 1px solid #eee7f1; border-radius: 14px; background: #fff; }
+.community-entry-top, .community-entry-bottom {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+}
+.community-entry h3 { font-size: 15px; margin: 0 0 4px; }
+.community-entry-top p { margin: 0; color: #83798d; font-size: 12px; }
+.community-tag {
+  flex-shrink: 0; padding: 5px 9px; border-radius: 20px;
+  background: #f3eafa; color: #67438c; font-size: 11px; font-weight: 700;
+}
+.community-entry-description { margin: 12px 0; color: #675d72; font-size: 13px; line-height: 1.6; }
+.community-entry-bottom { align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0eaf2; }
+.community-status { color: #6f647a; font-size: 11px; }
+.community-entry-actions { display: flex; align-items: center; gap: 12px; color: #6f647a; font-size: 11px; }
+.community-entry-actions button {
+  border: 0; background: transparent; color: #7850a9; font-size: 11px;
+  font-weight: 700; padding: 3px; cursor: pointer;
+}
+.community-entry-actions .community-delete { color: #b34b5a; }
+.community-empty { text-align: center; padding: 35px 15px; color: #81758e; }
+.community-empty > span {
+  display: inline-grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 50%; background: #f7effb; color: #7850a9; font-size: 24px;
+}
+.community-empty h3 { margin: 12px 0 5px; font-size: 16px; }
+.community-empty p { margin: 0; font-size: 13px; line-height: 1.6; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+@media (max-width: 850px) { .community-layout { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .community-page { padding: 25px 15px 48px; }
+  .community-hero { padding: 26px 21px; border-radius: 19px; }
+  .community-panel { padding: 19px; }
+  .community-entry-top { flex-direction: column; }
+  .community-entry-bottom { align-items: flex-start; flex-direction: column; }
+}
+
+
+
+/* JanSahara Dashboard */
+.dashboard-page {
+  padding: 25px 0;
+}
+
+.dashboard-page h1 {
+  margin-bottom: 8px;
+}
+
+.dashboard-page > p {
+  margin-bottom: 25px;
+  color: #666;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-icon {
+  font-size: 28px;
+}
+
+.dashboard-card h3 {
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+.dashboard-card strong {
+  font-size: 30px;
+  color: #16734b;
+}
+
+.dashboard-refresh {
+  margin-top: 24px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #16734b;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+.community-field-error {
+  display: block;
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.community-field input[aria-invalid="true"],
+.community-field select[aria-invalid="true"],
+.community-field textarea[aria-invalid="true"] {
+  border-color: #dc2626;
+  outline-color: #dc2626;
+}
