@@ -17,48 +17,45 @@ const readData = (key) => {
   }
 };
 
-export default function Dashboard() {
-  const [stats, setStats] = useState({
-    donors: 0,
-    volunteers: 0,
-    requests: 0,
-    lost: 0,
-    resolved: 0,
-    active: 0,
-  });
+const readStatistics = () => {
+  const donors = readData(STORAGE_KEYS.donors);
+  const volunteers = readData(STORAGE_KEYS.volunteers);
+  const requests = readData(STORAGE_KEYS.requests);
+  const lost = readData(STORAGE_KEYS.lost);
 
-  const [lastUpdated, setLastUpdated] = useState("");
+  const allRecords = [
+    ...donors,
+    ...volunteers,
+    ...requests,
+    ...lost,
+  ];
+
+  const resolved = allRecords.filter(
+    (item) =>
+      String(item.status || "").toLowerCase() === "resolved"
+  ).length;
+
+  return {
+    donors: donors.length,
+    volunteers: volunteers.length,
+    requests: requests.length,
+    lost: lost.length,
+    resolved,
+    active: allRecords.length - resolved,
+  };
+};
+
+export default function Dashboard() {
+  const [stats, setStats] = useState(readStatistics);
+
+  const [lastUpdated, setLastUpdated] = useState(
+    () => new Date().toLocaleTimeString()
+  );
+
   const [refreshing, setRefreshing] = useState(false);
 
   const refreshStatistics = useCallback(() => {
-    const donors = readData(STORAGE_KEYS.donors);
-    const volunteers = readData(STORAGE_KEYS.volunteers);
-    const requests = readData(STORAGE_KEYS.requests);
-    const lost = readData(STORAGE_KEYS.lost);
-
-    const allRecords = [
-      ...donors,
-      ...volunteers,
-      ...requests,
-      ...lost,
-    ];
-
-    const resolved = allRecords.filter(
-      (item) =>
-        String(item.status || "").toLowerCase() === "resolved"
-    ).length;
-
-    const active = allRecords.length - resolved;
-
-    setStats({
-      donors: donors.length,
-      volunteers: volunteers.length,
-      requests: requests.length,
-      lost: lost.length,
-      resolved,
-      active,
-    });
-
+    setStats(readStatistics());
     setLastUpdated(new Date().toLocaleTimeString());
   }, []);
 
@@ -69,8 +66,6 @@ export default function Dashboard() {
   };
 
   useEffect(() => {
-    refreshStatistics();
-
     const handleStorageChange = (event) => {
       if (
         event.key === null ||
@@ -130,6 +125,7 @@ export default function Dashboard() {
         <div>
           <h1>Dashboard</h1>
           <p>JanSahara activity overview</p>
+
           <small>
             Last updated: {lastUpdated || "Loading..."}
           </small>
@@ -140,14 +136,19 @@ export default function Dashboard() {
           onClick={handleRefresh}
           disabled={refreshing}
         >
-          {refreshing ? "Refreshing..." : "↻ Refresh Statistics"}
+          {refreshing
+            ? "Refreshing..."
+            : "↻ Refresh Statistics"}
         </button>
       </div>
 
       <div className="dashboard-grid">
         {cards.map((card) => (
           <div className="dashboard-card" key={card.title}>
-            <div className="dashboard-card-icon">{card.icon}</div>
+            <div className="dashboard-card-icon">
+              {card.icon}
+            </div>
+
             <div>
               <h2>{card.value}</h2>
               <p>{card.title}</p>

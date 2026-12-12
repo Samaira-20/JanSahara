@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+
+import { useState } from "react";
 
 const categories = [
   "Accident",
@@ -32,16 +33,6 @@ export default function ReportIncident() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isDraft, setIsDraft] = useState(true);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
-    } catch {
-      setError(
-        "Browser storage is full or unavailable. Remove attachments or delete older reports and try again."
-      );
-    }
-  }, [reports]);
 
   function handleEvidenceChange(event) {
     setError("");
@@ -102,12 +93,16 @@ export default function ReportIncident() {
     const trimmedDescription = description.trim();
 
     if (trimmedDescription.length < 10) {
-      setError("Please describe the incident in at least 10 characters.");
+      setError(
+        "Please describe the incident in at least 10 characters."
+      );
       return;
     }
 
     if (!location.trim()) {
-      setError("Please enter the incident location, or write 'Unknown'.");
+      setError(
+        "Please enter the incident location, or write 'Unknown'."
+      );
       return;
     }
 
@@ -133,7 +128,8 @@ export default function ReportIncident() {
                 });
               };
 
-              reader.onerror = () => reject(new Error("File read failed"));
+              reader.onerror = () =>
+                reject(new Error("File read failed"));
 
               reader.readAsDataURL(file);
             })
@@ -149,13 +145,19 @@ export default function ReportIncident() {
         attachments,
         isDraft,
         createdAt: new Date().toLocaleString(),
-        status: isDraft ? "Saved draft" : "Saved locally — not submitted",
+        status: isDraft
+          ? "Saved draft"
+          : "Saved locally — not submitted",
       };
 
       const updatedReports = [report, ...reports];
 
-      // Check storage capacity before updating React state.
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedReports));
+      // Save to localStorage before updating React state.
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(updatedReports)
+      );
+
       setReports(updatedReports);
 
       setCategory("Accident");
@@ -192,19 +194,27 @@ export default function ReportIncident() {
     );
 
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedReports));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(updatedReports)
+      );
+
       setReports(updatedReports);
       setSuccess("The saved incident record was deleted.");
       setError("");
     } catch {
-      setError("Could not update browser storage. Please try again.");
+      setError(
+        "Could not update browser storage. Please try again."
+      );
     }
   }
 
   return (
     <main className="page-section incident-page">
       <div className="incident-heading">
-        <span className="eyebrow">YOUR SAFETY. YOUR VOICE.</span>
+        <span className="eyebrow">
+          YOUR SAFETY. YOUR VOICE.
+        </span>
 
         <h1 className="page-title">
           Report an Incident 📝
@@ -220,14 +230,19 @@ export default function ReportIncident() {
         <span aria-hidden="true">🚨</span>
 
         <div>
-          <strong>Is someone in immediate danger?</strong>
+          <strong>
+            Is someone in immediate danger?
+          </strong>
 
           <p>
             Do not put yourself at risk to collect evidence.
             In India, call 112 for emergency assistance.
           </p>
 
-          <a href="tel:112" className="incident-emergency-link">
+          <a
+            href="tel:112"
+            className="incident-emergency-link"
+          >
             Call Emergency Services — 112
           </a>
         </div>
@@ -253,7 +268,9 @@ export default function ReportIncident() {
           <select
             id="incident-category"
             value={category}
-            onChange={(event) => setCategory(event.target.value)}
+            onChange={(event) =>
+              setCategory(event.target.value)
+            }
           >
             {categories.map((item) => (
               <option key={item} value={item}>
@@ -270,7 +287,9 @@ export default function ReportIncident() {
             id="incident-location"
             type="text"
             value={location}
-            onChange={(event) => setLocation(event.target.value)}
+            onChange={(event) =>
+              setLocation(event.target.value)
+            }
             placeholder="Enter a general location or write Unknown"
             maxLength={250}
             required
@@ -284,7 +303,9 @@ export default function ReportIncident() {
             id="incident-date"
             type="datetime-local"
             value={incidentDate}
-            onChange={(event) => setIncidentDate(event.target.value)}
+            onChange={(event) =>
+              setIncidentDate(event.target.value)
+            }
           />
 
           <label htmlFor="incident-description">
@@ -294,7 +315,9 @@ export default function ReportIncident() {
           <textarea
             id="incident-description"
             value={description}
-            onChange={(event) => setDescription(event.target.value)}
+            onChange={(event) =>
+              setDescription(event.target.value)
+            }
             placeholder="Describe what you observed or experienced. Avoid unnecessary personal details."
             rows={7}
             maxLength={3000}
@@ -340,7 +363,9 @@ export default function ReportIncident() {
                 id="incident-draft"
                 type="checkbox"
                 checked={isDraft}
-                onChange={(event) => setIsDraft(event.target.checked)}
+                onChange={(event) =>
+                  setIsDraft(event.target.checked)
+                }
               />
 
               Save as a draft
@@ -382,7 +407,9 @@ export default function ReportIncident() {
         <section className="incident-records">
           <div className="incident-records-heading">
             <div>
-              <span className="eyebrow">YOUR SAVED INFORMATION</span>
+              <span className="eyebrow">
+                YOUR SAVED INFORMATION
+              </span>
 
               <h2>My Incident Records</h2>
             </div>
@@ -467,7 +494,9 @@ export default function ReportIncident() {
       </div>
 
       <div className="incident-official-note">
-        <strong>Important: saving is not official reporting.</strong>
+        <strong>
+          Important: saving is not official reporting.
+        </strong>
 
         <p>
           JanSahara currently stores these records locally. It does not
