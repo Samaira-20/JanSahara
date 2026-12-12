@@ -22,3 +22,24 @@ If you are developing a production application, we recommend using TypeScript wi
 ## Added community features
 
 This update adds Blood Donor Finder, Volunteer Portal, Community Help Requests, and Lost & Found pages. Entries are stored in this browser's localStorage for demonstration only; they are not shared with other users or emergency services. A backend and authenticated data service are required for real multi-user use.
+
+
+## Error Handling
+
+JanSahara includes a reusable Error Boundary component to handle unexpected errors during React component rendering.
+
+### Error Boundary
+- Prevents the entire application from crashing due to errors in child components.
+- Displays a fallback message when a rendering error occurs.
+- Provides a reload button to recover from the error.
+- Uses React lifecycle methods to detect and handle errors.
+
+### Production Build
+
+To create an optimized production build, run:
+
+npm run build
+
+To run the project locally:
+
+npm run dev
