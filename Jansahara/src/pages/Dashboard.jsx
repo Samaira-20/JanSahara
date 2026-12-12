@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 const STORAGE_KEYS = {
   donors: "jansahara_blood_donors",
@@ -8,14 +8,14 @@ const STORAGE_KEYS = {
   lost: "jansahara_lost_found",
 };
 
-function getItems(key) {
+const readData = (key) => {
   try {
     const data = JSON.parse(localStorage.getItem(key) || "[]");
     return Array.isArray(data) ? data : [];
   } catch {
     return [];
   }
-}
+};
 
 export default function Dashboard() {
   const [stats, setStats] = useState({
@@ -27,19 +27,28 @@ export default function Dashboard() {
     active: 0,
   });
 
-  const loadStats = () => {
-    const donors = getItems(STORAGE_KEYS.donors);
-    const volunteers = getItems(STORAGE_KEYS.volunteers);
-    const requests = getItems(STORAGE_KEYS.requests);
-    const lost = getItems(STORAGE_KEYS.lost);
+  const [lastUpdated, setLastUpdated] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
 
-    const allCases = [...requests, ...lost];
+  const refreshStatistics = useCallback(() => {
+    const donors = readData(STORAGE_KEYS.donors);
+    const volunteers = readData(STORAGE_KEYS.volunteers);
+    const requests = readData(STORAGE_KEYS.requests);
+    const lost = readData(STORAGE_KEYS.lost);
 
-    const resolved = allCases.filter((item) =>
-      String(item.status || "").toLowerCase().includes("resolved")
+    const allRecords = [
+      ...donors,
+      ...volunteers,
+      ...requests,
+      ...lost,
+    ];
+
+    const resolved = allRecords.filter(
+      (item) =>
+        String(item.status || "").toLowerCase() === "resolved"
     ).length;
 
-    const active = allCases.length - resolved;
+    const active = allRecords.length - resolved;
 
     setStats({
       donors: donors.length,
@@ -49,44 +58,103 @@ export default function Dashboard() {
       resolved,
       active,
     });
+
+    setLastUpdated(new Date().toLocaleTimeString());
+  }, []);
+
+  const handleRefresh = () => {
+    setRefreshing(true);
+    refreshStatistics();
+    setRefreshing(false);
   };
 
   useEffect(() => {
-    loadStats();
+    refreshStatistics();
 
-    // Refresh when returning to this page
-    window.addEventListener("focus", loadStats);
+    const handleStorageChange = (event) => {
+      if (
+        event.key === null ||
+        Object.values(STORAGE_KEYS).includes(event.key)
+      ) {
+        refreshStatistics();
+      }
+    };
 
-    return () => window.removeEventListener("focus", loadStats);
-  }, []);
+    const handleFocus = () => refreshStatistics();
+
+    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("focus", handleFocus);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("focus", handleFocus);
+    };
+  }, [refreshStatistics]);
 
   const cards = [
-    { title: "Blood Donors", value: stats.donors, icon: "🩸" },
-    { title: "Volunteers", value: stats.volunteers, icon: "🤝" },
-    { title: "Help Requests", value: stats.requests, icon: "🆘" },
-    { title: "Lost & Found", value: stats.lost, icon: "🔎" },
-    { title: "Resolved Cases", value: stats.resolved, icon: "✅" },
-    { title: "Active Cases", value: stats.active, icon: "📋" },
+    {
+      title: "Blood Donors",
+      value: stats.donors,
+      icon: "🩸",
+    },
+    {
+      title: "Volunteers",
+      value: stats.volunteers,
+      icon: "🤝",
+    },
+    {
+      title: "Help Requests",
+      value: stats.requests,
+      icon: "🆘",
+    },
+    {
+      title: "Lost & Found",
+      value: stats.lost,
+      icon: "🔍",
+    },
+    {
+      title: "Resolved Cases",
+      value: stats.resolved,
+      icon: "✅",
+    },
+    {
+      title: "Active Cases",
+      value: stats.active,
+      icon: "📋",
+    },
   ];
 
   return (
-    <section className="dashboard-page">
-      <h1>JanSahara Dashboard</h1>
-      <p>Overview of community support activities.</p>
+    <div className="dashboard-container">
+      <div className="dashboard-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>JanSahara activity overview</p>
+          <small>
+            Last updated: {lastUpdated || "Loading..."}
+          </small>
+        </div>
+
+        <button
+          className="dashboard-refresh-btn"
+          onClick={handleRefresh}
+          disabled={refreshing}
+        >
+          {refreshing ? "Refreshing..." : "↻ Refresh Statistics"}
+        </button>
+      </div>
 
       <div className="dashboard-grid">
         {cards.map((card) => (
-          <article className="dashboard-card" key={card.title}>
-            <span className="dashboard-icon">{card.icon}</span>
-            <h3>{card.title}</h3>
-            <strong>{card.value}</strong>
-          </article>
+          <div className="dashboard-card" key={card.title}>
+            <div className="dashboard-card-icon">{card.icon}</div>
+            <div>
+              <h2>{card.value}</h2>
+              <p>{card.title}</p>
+            </div>
+          </div>
         ))}
       </div>
-
-      <button onClick={loadStats} className="dashboard-refresh">
-        Refresh Statistics
-      </button>
-    </section>
+    </div>
   );
 }

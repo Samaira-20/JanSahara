@@ -5273,3 +5273,40 @@
   border-color: #dc2626;
   outline-color: #dc2626;
 }
+
+
+.dashboard-refresh-btn {
+  padding: 12px 20px;
+  background: #16845b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.dashboard-refresh-btn:hover {
+  background: #116b49;
+}
+
+.dashboard-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dashboard-header small {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
+

@@ -10,7 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SOSModal from "./components/SOSModal";
-
+import Volunteers from "./pages/Volunteers";
 import Home from "./pages/Home";
 import Support from "./pages/Support";
 import WomenSupport from "./pages/WomenSupport";
@@ -88,6 +88,7 @@ function AppLayout() {
           <Route path="/nearby" element={<NearbyHelp navigate={navigation} />} />
           <Route path="/education" element={<EducationSupport navigate={navigation} />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/volunteers" element={<Volunteers />} />
           <Route
             path="/contacts"
             element={
