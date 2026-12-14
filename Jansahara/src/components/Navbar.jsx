@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const supportLinks = [
   ["women", "Women Support"],
@@ -29,6 +29,27 @@ export default function Navbar({ page, navigate, openSOS }) {
   const [communityOpen, setCommunityOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const navbarRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (
+        navbarRef.current &&
+        !event.target.closest(".nav-dropdown")
+      ) {
+        setSupportOpen(false);
+        setCommunityOpen(false);
+      }
+    };
+
+    document.addEventListener("click", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("click", handleOutsideClick);
+    };
+  }, []);
+
+
   const goToPage = (destination) => {
     navigate(destination);
     setSupportOpen(false);
@@ -43,7 +64,7 @@ export default function Navbar({ page, navigate, openSOS }) {
   );
 
   return (
-    <header className="navbar">
+    <header className="navbar" ref={navbarRef}>
       {/* BRAND LOGO */}
       <button
         className="brand"
