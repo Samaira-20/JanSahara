@@ -1,5 +1,5 @@
-
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useContacts } from "./context/ContactsContext";
 import {
   BrowserRouter,
   Routes,
@@ -29,38 +29,7 @@ function AppLayout() {
   const navigate = useNavigate();
   const [showSOS, setShowSOS] = useState(false);
 
-  const [contacts, setContacts] = useState(() => {
-    try {
-      const savedContacts = localStorage.getItem("jansahara-contacts");
-      return savedContacts ? JSON.parse(savedContacts) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        "jansahara-contacts",
-        JSON.stringify(contacts)
-      );
-    } catch (error) {
-      console.error("Unable to save trusted contacts:", error);
-    }
-  }, [contacts]);
-
-  const addContact = (contact) => {
-    setContacts((previous) => [
-      ...previous,
-      { ...contact, id: crypto.randomUUID() },
-    ]);
-  };
-
-  const deleteContact = (id) => {
-    setContacts((previous) =>
-      previous.filter((item) => item.id !== id)
-    );
-  };
+  const { contacts, addContact, deleteContact } = useContacts();
 
   const navigation = (destination) => {
     navigate(destination === "home" ? "/" : `/${destination}`);
@@ -97,13 +66,7 @@ function AppLayout() {
 
           <Route
             path="/contacts"
-            element={
-              <TrustedContacts
-                contacts={contacts}
-                addContact={addContact}
-                deleteContact={deleteContact}
-              />
-            }
+            element={<TrustedContacts />}
           />
 
           <Route path="/incident" element={<ReportIncident />} />

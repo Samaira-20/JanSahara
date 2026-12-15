@@ -1,10 +1,9 @@
 import { useState } from "react";
+import { useContacts } from "../context/ContactsContext";
 
-export default function TrustedContacts({
-  contacts = [],
-  addContact,
-  deleteContact,
-}) {
+export default function TrustedContacts() {
+  const { contacts, addContact, deleteContact } = useContacts(); 
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
@@ -107,8 +106,9 @@ export default function TrustedContacts({
       deleteContact(contact.id);
       setError("");
       setSuccess("Contact deletion requested.");
-    } catch {
-      setError("Unable to delete this contact. Please try again.");
+    } catch (error) {
+      console.error("Contact saving error:", error);
+      setError(error.message || "Unable to save this contact.");
     }
   }
 
