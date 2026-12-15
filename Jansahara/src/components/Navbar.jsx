@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const supportLinks = [
   ["women", "Women Support"],
@@ -20,6 +19,22 @@ const mainLinks = [
 export default function Navbar({ page, navigate, openSOS }) {
   const [supportOpen, setSupportOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const supportRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (supportRef.current && !supportRef.current.contains(event.target)) {
+        setSupportOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const goToPage = (destination) => {
     navigate(destination);
@@ -83,7 +98,7 @@ export default function Navbar({ page, navigate, openSOS }) {
         </button>
 
         {/* SUPPORT DROPDOWN */}
-        <div className="nav-dropdown">
+        <div className="nav-dropdown" ref={supportRef}>
           <button
             type="button"
             className={`nav-link support-dropdown-trigger ${
