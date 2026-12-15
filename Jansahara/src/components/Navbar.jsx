@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 
 const supportLinks = [
   ["women", "Women Support"],
@@ -21,28 +21,6 @@ export default function Navbar({ page, navigate, openSOS }) {
   const [supportOpen, setSupportOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navbarRef = useRef(null);
-
-  // Close dropdown when clicking outside navbar
-  useEffect(() => {
-    const handleOutsideClick = (event) => {
-      if (
-        navbarRef.current &&
-        !navbarRef.current.contains(event.target)
-      ) {
-        setSupportOpen(false);
-        setMobileOpen(false);
-      }
-    };
-
-    document.addEventListener("click", handleOutsideClick);
-
-    return () => {
-      document.removeEventListener("click", handleOutsideClick);
-    };
-  }, []);
-
-  // Navigate to another page
   const goToPage = (destination) => {
     navigate(destination);
     setSupportOpen(false);
@@ -53,7 +31,7 @@ export default function Navbar({ page, navigate, openSOS }) {
   const isSupportActive = supportPages.includes(page);
 
   return (
-    <header className="navbar" ref={navbarRef}>
+    <header className="navbar">
 
       {/* BRAND LOGO */}
       <button
