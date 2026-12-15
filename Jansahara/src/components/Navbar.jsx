@@ -23,14 +23,15 @@ export default function Navbar({ page, navigate, openSOS }) {
 
   const navbarRef = useRef(null);
 
+  // Close dropdown when clicking outside navbar
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (
         navbarRef.current &&
-        !event.target.closest(".nav-dropdown")
+        !navbarRef.current.contains(event.target)
       ) {
         setSupportOpen(false);
-        setCommunityOpen(false);
+        setMobileOpen(false);
       }
     };
 
@@ -41,7 +42,7 @@ export default function Navbar({ page, navigate, openSOS }) {
     };
   }, []);
 
-
+  // Navigate to another page
   const goToPage = (destination) => {
     navigate(destination);
     setSupportOpen(false);
@@ -52,12 +53,8 @@ export default function Navbar({ page, navigate, openSOS }) {
   const isSupportActive = supportPages.includes(page);
 
   return (
-<<<<<<< HEAD
-    <header className="navbar">
-
-=======
     <header className="navbar" ref={navbarRef}>
->>>>>>> 67cd18b202afe00dd938a327dd7e6f0fca82c988
+
       {/* BRAND LOGO */}
       <button
         className="brand"
